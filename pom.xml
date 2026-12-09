@@ -17,14 +17,14 @@
     </properties>
 
     <dependencies>
-        <!-- Уже было в ЛР №4 -->
+     
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>
             <version>3.14.0</version>
         </dependency>
 
-        <!-- JUnit (для тестов) -->
+    
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -32,7 +32,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Логирование: SLF4J + Logback -->
+   
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
@@ -58,7 +58,7 @@
                 <version>3.2.5</version>
             </plugin>
 
-            <!-- Static Analysis: Checkstyle -->
+           
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
@@ -81,7 +81,7 @@
                 </configuration>
             </plugin>
 
-            <!-- Удобный запуск Main через mvn exec:java -->
+   
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>

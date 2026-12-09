@@ -1,4 +1,6 @@
 package by.ipprpo.library.model;
+package by.ipprpo.library.model;
+
 
 public class Reader {
     private String name;

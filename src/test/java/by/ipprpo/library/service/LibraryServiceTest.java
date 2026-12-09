@@ -63,7 +63,7 @@ public class LibraryServiceTest {
             library.issueBook("Гарри Поттер", reader2);
         });
 
-        // ИСПРАВЛЕНО: сообщение ДОЛЖНО содержать "уже находится на руках"
+    
         assertTrue(exception.getMessage().contains("уже находится на руках"));
     }
 
