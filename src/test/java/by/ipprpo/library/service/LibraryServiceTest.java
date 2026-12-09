@@ -1,10 +1,5 @@
 package by.ipprpo.library.service;
 
-
-
-
-
-
 import by.ipprpo.library.model.Book;
 import by.ipprpo.library.model.Reader;
 import by.ipprpo.library.repository.BookRepository;
@@ -16,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class LibraryServiceTest {

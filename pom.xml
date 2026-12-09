@@ -61,8 +61,11 @@
 
             <!--
                 Checkstyle НЕ привязан к жизненному циклу Maven.
-                Запускается только явно: mvn checkstyle:check
-                Именно эту команду использует этап "Static Analysis" в Jenkinsfile.
+                Запускается ТОЛЬКО явно: mvn checkstyle:check
+                Именно эту команду вызывает этап "Static Analysis" в Jenkinsfile.
+
+                includeTestSourceDirectory=true — проверяются и src/main/java,
+                и src/test/java (нужно для демонстрации ошибки в LibraryServiceTest).
             -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -73,7 +76,7 @@
                     <consoleOutput>true</consoleOutput>
                     <failOnViolation>true</failOnViolation>
                     <logViolationsToConsole>true</logViolationsToConsole>
-                    <includeTestSourceDirectory>false</includeTestSourceDirectory>
+                    <includeTestSourceDirectory>true</includeTestSourceDirectory>
                 </configuration>
             </plugin>
 
