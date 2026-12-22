@@ -160,6 +160,13 @@ public class LibraryService {
         return book != null && book.isIssued();
     }
 
+    /** Количество книг, которые сейчас не находятся на руках. */
+    public long countAvailableBooks() {
+        return repository.findAll().stream()
+                .filter(book -> !book.isIssued())
+                .count();
+    }
+
     public LocalDate getDueDate(String title) {
         return findLoan(title).getDueDate();
     }
