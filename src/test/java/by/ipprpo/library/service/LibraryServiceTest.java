@@ -1,9 +1,12 @@
 package by.ipprpo.library.service;
 
+import by.ipprpo.library.config.TestConfigs;
+import by.ipprpo.library.metrics.LibraryMetrics;
 import by.ipprpo.library.model.Book;
 import by.ipprpo.library.model.Reader;
 import by.ipprpo.library.repository.BookRepository;
 import by.ipprpo.library.repository.InMemoryBookRepository;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -20,7 +23,8 @@ public class LibraryServiceTest {
     @BeforeEach
     public void setUp() {
         repository = new InMemoryBookRepository();
-        library = new LibraryService(repository);
+        library = new LibraryService(repository, TestConfigs.standard(),
+                new LibraryMetrics(new SimpleMeterRegistry()), "unit-test-key");
     }
 
     @Test

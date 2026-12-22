@@ -5,3 +5,6 @@ target/
 .vscode/
 # локальные данные Prometheus
 data/
+# локальные секреты
+*.local.properties
+.env

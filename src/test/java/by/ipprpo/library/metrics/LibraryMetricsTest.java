@@ -1,5 +1,6 @@
 package by.ipprpo.library.metrics;
 
+import by.ipprpo.library.config.TestConfigs;
 import by.ipprpo.library.model.Book;
 import by.ipprpo.library.model.Reader;
 import by.ipprpo.library.repository.InMemoryBookRepository;
@@ -16,7 +17,8 @@ public class LibraryMetricsTest {
     @Test
     public void testMetricsChangeAfterOperations() {
         PrometheusMeterRegistry registry = new PrometheusMeterRegistry(PrometheusConfig.DEFAULT);
-        LibraryService library = new LibraryService(new InMemoryBookRepository(), new LibraryMetrics(registry));
+        LibraryService library = new LibraryService(new InMemoryBookRepository(),
+                TestConfigs.standard(), new LibraryMetrics(registry), null);
         library.addBook(new Book("1984", "Оруэлл"));
         Reader reader = new Reader("Иван");
 
