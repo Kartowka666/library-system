@@ -1,8 +1,10 @@
 package by.ipprpo.library.service;
 
+import by.ipprpo.library.metrics.LibraryMetrics;
 import by.ipprpo.library.model.Book;
 import by.ipprpo.library.model.Reader;
 import by.ipprpo.library.repository.BookRepository;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,8 +14,15 @@ public class LibraryService {
 
     private final BookRepository repository;
 
+    private final LibraryMetrics metrics;
+
     public LibraryService(BookRepository repository) {
+        this(repository, new LibraryMetrics(new SimpleMeterRegistry()));
+    }
+
+    public LibraryService(BookRepository repository, LibraryMetrics metrics) {
         this.repository = repository;
+        this.metrics = metrics;
     }
 
     public void addBook(Book book) {
@@ -35,6 +44,10 @@ public class LibraryService {
     }
 
     public void issueBook(String title, Reader reader) {
+        metrics.recordOperation(() -> doIssue(title, reader));
+    }
+
+    private void doIssue(String title, Reader reader) {
         logger.info("Запрос на выдачу книги: '{}', читатель {}",
                 title, reader != null ? reader.getName() : "null");
 
@@ -50,19 +63,26 @@ public class LibraryService {
         Book book = repository.findByTitle(title);
         if (book == null) {
             logger.warn("Попытка выдать недоступную книгу: '{}' не найдена в библиотеке", title);
+            metrics.bookUnavailable();
             throw new IllegalArgumentException("Книга не найдена: " + title);
         }
 
         if (book.isIssued()) {
             logger.warn("Попытка выдать книгу '{}', которая уже находится на руках", title);
+            metrics.bookUnavailable();
             throw new IllegalStateException("Книга '" + title + "' уже находится на руках!");
         }
 
         book.setIssued(true);
+        metrics.bookIssued();
         logger.info("Книга '{}' успешно выдана читателю {}", title, reader.getName());
     }
 
     public void returnBook(String title) {
+        metrics.recordOperation(() -> doReturn(title));
+    }
+
+    private void doReturn(String title) {
         logger.info("Запрос на возврат книги: '{}'", title);
 
         if (StringUtils.isBlank(title)) {
@@ -73,15 +93,18 @@ public class LibraryService {
         Book book = repository.findByTitle(title);
         if (book == null) {
             logger.warn("Попытка вернуть недоступную книгу: '{}' не найдена в библиотеке", title);
+            metrics.bookUnavailable();
             throw new IllegalArgumentException("Книга не найдена: " + title);
         }
 
         if (!book.isIssued()) {
             logger.warn("Попытка вернуть книгу '{}', которая не была выдана", title);
+            metrics.bookUnavailable();
             throw new IllegalStateException("Книга '" + title + "' не находится на руках!");
         }
 
         book.setIssued(false);
+        metrics.bookReturned();
         logger.info("Книга '{}' успешно возвращена", title);
     }
 }

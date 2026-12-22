@@ -42,6 +42,19 @@
             <version>1.5.6</version>
         </dependency>
 
+        <!-- Micrometer: API для создания метрик -->
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-core</artifactId>
+            <version>1.13.6</version>
+        </dependency>
+        <!-- Registry: отдаёт метрики в формате Prometheus -->
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-registry-prometheus</artifactId>
+            <version>1.13.6</version>
+        </dependency>
+
     </dependencies>
 
     <build>

@@ -3,3 +3,5 @@ target/
 .idea/
 *.iml
 .vscode/
+# локальные данные Prometheus
+data/
