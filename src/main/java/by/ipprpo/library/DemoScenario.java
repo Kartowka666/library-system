@@ -21,7 +21,6 @@ final class DemoScenario {
     }
 
     void run(String extendKey) {
-expect(false, "rollback");
         Reader reader = new Reader("Демо-читатель");
         int limit = config.getMaxBooksPerReader();
         int period = config.getLoanPeriodDays();
