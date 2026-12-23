@@ -10,7 +10,7 @@ import java.time.LocalDate;
 /** Неинтерактивная демонстрация и Smoke Test: лимит книг, срок выдачи и продление по ключу. */
 final class DemoScenario {
     /** Метка версии: измените её, чтобы увидеть, что развернута новая сборка. */
-    private static final String RELEASE = "lab9-1.0";
+    private static final String RELEASE = "lab9-0901";
 
     private final LibraryService library;
     private final ApplicationConfig config;
