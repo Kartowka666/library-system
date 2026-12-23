@@ -9,7 +9,7 @@ pipeline {
         disableConcurrentBuilds()
     }
     environment {
-        DEPLOY_DIR = 'C:\\JenkinsDeploy\\library-system'
+        DEPLOY_DIR = 'D:\\JenkinsDeploy\\library-system'
         POWERSHELL = 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass'
         JAVA_HOME = 'D:\\JDK'
         PATH = "D:\\JDK\\bin;C:\\Windows\\System32;C:\\Windows;${env.PATH}"
