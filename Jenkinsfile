@@ -37,11 +37,19 @@ pipeline {
             steps { bat 'mvn checkstyle:check' }
         }
         stage('Test') {
-            steps { bat 'mvn test' }
+            // Обычные тесты. Тесты надежности идут отдельным этапом
+            steps { bat 'mvn test -DexcludedGroups=reliability' }
+        }
+        stage('Reliability Testing') {
+            steps {
+                echo 'Running reliability tests...'
+                bat 'mvn test -Dgroups=reliability -DfailIfNoTests=true'
+            }
         }
         stage('Package') {
             steps {
-                bat 'mvn package'
+                // Тесты уже выполнены двумя предыдущими этапами
+                bat 'mvn package -DskipTests'
                 archiveArtifacts artifacts: 'target/library-app.jar', fingerprint: true
             }
         }

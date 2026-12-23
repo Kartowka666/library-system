@@ -27,9 +27,9 @@ public class LibraryMetricsTest {
         library.returnBook("1984");
 
         String scrape = registry.scrape();
-        assertTrue(scrape.contains("application_operations_total 3.0"), scrape);
-        assertTrue(scrape.contains("application_operations_success_total 2.0"), scrape);
-        assertTrue(scrape.contains("application_operations_error_total 1.0"), scrape);
+        assertTrue(scrape.contains("application_operations_total{result=\"success\"} 2.0"), scrape);
+        assertTrue(scrape.contains("application_operations_total{result=\"error\"} 1.0"), scrape);
+        assertTrue(scrape.contains("application_errors_total{type=\"business\"} 1.0"), scrape);
         assertTrue(scrape.contains("library_books_issued_total 1.0"), scrape);
         assertTrue(scrape.contains("library_books_returned_total 1.0"), scrape);
         assertTrue(scrape.contains("library_books_unavailable_attempts_total 1.0"), scrape);

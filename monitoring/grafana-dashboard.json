@@ -19,7 +19,7 @@
   "panels": [
     {
       "id": 1,
-      "title": "Total Operations",
+      "title": "Всего операций",
       "type": "stat",
       "datasource": {
         "type": "prometheus",
@@ -28,7 +28,7 @@
       "gridPos": {
         "x": 0,
         "y": 0,
-        "w": 8,
+        "w": 6,
         "h": 5
       },
       "targets": [
@@ -38,23 +38,23 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "application_operations_total",
+          "expr": "sum(application_operations_total)",
           "legendFormat": "всего"
         }
       ]
     },
     {
       "id": 2,
-      "title": "Successful Operations",
+      "title": "Успешные операции",
       "type": "stat",
       "datasource": {
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
       "gridPos": {
-        "x": 8,
+        "x": 6,
         "y": 0,
-        "w": 8,
+        "w": 6,
         "h": 5
       },
       "targets": [
@@ -64,23 +64,23 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "application_operations_success_total",
+          "expr": "sum(application_operations_total{result=\"success\"})",
           "legendFormat": "успешно"
         }
       ]
     },
     {
       "id": 3,
-      "title": "Errors",
+      "title": "Неуспешные операции",
       "type": "stat",
       "datasource": {
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
       },
       "gridPos": {
-        "x": 16,
+        "x": 12,
         "y": 0,
-        "w": 8,
+        "w": 6,
         "h": 5
       },
       "targets": [
@@ -90,7 +90,33 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "application_operations_error_total",
+          "expr": "sum(application_operations_total{result=\"error\"})",
+          "legendFormat": "неуспешно"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Количество ошибок",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "sum(application_errors_total)",
           "legendFormat": "ошибки"
         }
       ]
@@ -200,9 +226,9 @@
       ]
     },
     {
-      "id": 8,
-      "title": "Operations Over Time",
-      "type": "timeseries",
+      "id": 9,
+      "title": "Успешные и неуспешные",
+      "type": "piechart",
       "datasource": {
         "type": "prometheus",
         "uid": "${DS_PROMETHEUS}"
@@ -210,6 +236,102 @@
       "gridPos": {
         "x": 0,
         "y": 10,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "sum(application_operations_total{result=\"success\"})",
+          "legendFormat": "успешно"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "sum(application_operations_total{result=\"error\"})",
+          "legendFormat": "неуспешно"
+        }
+      ],
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "table",
+          "placement": "bottom",
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 10,
+      "title": "Ошибки по причинам",
+      "type": "bargauge",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 10,
+        "w": 16,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "application_errors_total",
+          "legendFormat": "{{type}}"
+        }
+      ],
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 11,
+      "title": "Операции во времени",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 18,
         "w": 12,
         "h": 8
       },
@@ -220,7 +342,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "application_operations_total",
+          "expr": "sum(application_operations_total)",
           "legendFormat": "всего"
         },
         {
@@ -229,7 +351,7 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "application_operations_success_total",
+          "expr": "sum(application_operations_total{result=\"success\"})",
           "legendFormat": "успешно"
         },
         {
@@ -238,13 +360,83 @@
             "type": "prometheus",
             "uid": "${DS_PROMETHEUS}"
           },
-          "expr": "application_operations_error_total",
+          "expr": "sum(application_operations_total{result=\"error\"})",
+          "legendFormat": "неуспешно"
+        },
+        {
+          "refId": "D",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "sum(application_errors_total)",
           "legendFormat": "ошибки"
         }
       ]
     },
     {
-      "id": 9,
+      "id": 12,
+      "title": "Прирост за 1 минуту",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 18,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "sum by (result) (increase(application_operations_total[1m]))",
+          "legendFormat": "операции: {{result}}"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "sum by (type) (increase(application_errors_total[1m])) > 0",
+          "legendFormat": "ошибки: {{type}}"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Приложение доступно (up)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 26,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS_PROMETHEUS}"
+          },
+          "expr": "up{job=\"library\"}",
+          "legendFormat": "up"
+        }
+      ]
+    },
+    {
+      "id": 14,
       "title": "Operation Duration (среднее за 1 мин)",
       "type": "timeseries",
       "datasource": {
@@ -253,7 +445,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 10,
+        "y": 26,
         "w": 12,
         "h": 8
       },
