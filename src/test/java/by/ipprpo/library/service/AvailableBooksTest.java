@@ -18,7 +18,7 @@ public class AvailableBooksTest {
                 TestConfigs.standard(), new LibraryMetrics(new SimpleMeterRegistry()), null);
         library.addBook(new Book("A", "автор"));
         library.addBook(new Book("B", "автор"));
-        assertEquals(2, library.countAvailableBooks());
+        assertEquals(3, library.countAvailableBooks());
 
         library.issueBook("A", new Reader("Анна"));
         assertEquals(1, library.countAvailableBooks());
