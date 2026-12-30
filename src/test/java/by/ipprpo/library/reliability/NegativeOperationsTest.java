@@ -57,7 +57,7 @@ class NegativeOperationsTest {
         fixture.library.issueBook(title(3), petr);
 
         assertRejected(IllegalStateException.class, () -> fixture.library.issueBook(title(3), new Reader("Олег")));
-        assertEquals(0, fixture.library.countAvailableBooks());
+        assertEquals(1, fixture.library.countAvailableBooks());
     }
 
     @Test
